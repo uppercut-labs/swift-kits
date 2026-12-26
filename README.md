@@ -1,14 +1,15 @@
 # swift-kits
 
-Small, focused Swift packages from Uppercut Labs for apps that play sound. Each package is a library product of its own: an app builds only the ones it names. None of them depends on another package.
+Small, focused Swift packages from Uppercut Labs for apps that play sound or keep their data in SQLite. Each package is a library product of its own: an app builds only the ones it names. None of them depends on another package.
 
 | Package | What it does |
 | --- | --- |
 | [`AudioSpectrum`](packages/audio-spectrum) | Reads the sound of an `AVPlayer` item while it plays without changing a sample of it, and turns the frames into log-spaced bar heights for a visualizer |
 | [`NowPlayingControls`](packages/now-playing-controls) | Keeps the Lock Screen, Control Center, headphones and media keys in step with a player: publish one state, receive the commands that state allows |
 | [`AudioSessionEvents`](packages/audio-session-events) | Reports interruptions and lost outputs as one enum on the main actor, on iOS, tvOS and visionOS, and stays quiet on the Mac |
+| [`SQLiteSchemaLadder`](packages/sqlite-schema-ladder) | Brings an app's own SQLite file up to the newest schema when the app opens it, all steps or none, and refuses a file from a newer build or another app |
 
-Every package is at version 1.0.0. They run on iOS 18, macOS 15 and tvOS 18 or later, in the Swift 6 language mode, and are tested with Swift 6.4.2.
+Every package is at version 1.1.0. They run on iOS 18, macOS 15 and tvOS 18 or later, in the Swift 6 language mode, and are tested with Swift 6.4.2.
 
 ## Installing
 
