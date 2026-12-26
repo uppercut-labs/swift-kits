@@ -1,0 +1,12 @@
+# gitleaks settings for tools/release_gate.py. The default rules apply; build output is not this
+# repository's files (the gate scans the packed source separately).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build output, not repository content"
+paths = [
+  '''(^|[\/])dist[\/]''',
+  '''(^|[\/])\.build[\/]''',
+  '''(^|[\/])build[\/]''',
+]

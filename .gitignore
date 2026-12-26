@@ -1,0 +1,9 @@
+.build/
+build/
+DerivedData/
+.swiftpm/
+Package.resolved
+dist/
+.DS_Store
+.env*
+*.pem
