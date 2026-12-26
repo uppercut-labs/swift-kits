@@ -2,7 +2,7 @@
 
 Bar heights for an audio visualizer, from the sound that is really playing. It has two parts that work separately: a tap that reads an `AVPlayer` item without touching its sound, and an analyzer that turns frames into bars.
 
-Version 1.0.0. MIT licence.
+Version 1.1.0. MIT licence.
 
 ## Install
 

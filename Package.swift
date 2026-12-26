@@ -7,6 +7,7 @@ let kits = [
     ("audio-session-events", "AudioSessionEvents"),
     ("audio-spectrum", "AudioSpectrum"),
     ("now-playing-controls", "NowPlayingControls"),
+    ("sqlite-schema-ladder", "SQLiteSchemaLadder"),
 ]
 
 let package = Package(
