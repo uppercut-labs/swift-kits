@@ -2,7 +2,7 @@
 
 Brings an app's own SQLite file up to the newest schema when the app opens it. The version is SQLite's `PRAGMA user_version`. All pending steps run in one transaction, so the file ends up at the newest version or exactly as it was. A file from a newer build, or from another app, is refused and not changed.
 
-Version 1.1.0, the first one with this package. MIT licence.
+Version 1.1.0. MIT licence.
 
 [`@uppercut-labs/sqlite-schema-ladder`](https://www.npmjs.com/package/@uppercut-labs/sqlite-schema-ladder) for TypeScript keeps the same rule and is tested against the same cases.
 
