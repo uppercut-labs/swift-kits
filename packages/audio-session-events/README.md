@@ -2,7 +2,7 @@
 
 Tells a player about the two things the system does to its sound that it must answer: interruptions, such as a call or an alarm, and an output that goes away, such as unplugged headphones.
 
-Version 1.1.1. MIT licence.
+Version 1.2.0. MIT licence.
 
 ## Install
 

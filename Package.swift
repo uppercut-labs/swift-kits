@@ -8,6 +8,8 @@ let kits = [
     ("audio-spectrum", "AudioSpectrum"),
     ("now-playing-controls", "NowPlayingControls"),
     ("sqlite-schema-ladder", "SQLiteSchemaLadder"),
+    ("swift-saved-file", "SavedFiles"),
+    ("swift-test-support", "SwiftTestSupport"),
 ]
 
 let package = Package(
