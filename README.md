@@ -1,6 +1,6 @@
 # swift-kits
 
-Small, focused Swift packages from Uppercut Labs for apps that play sound or keep their data in SQLite. Each package is a library product of its own: an app builds only the ones it names. None of them depends on another package.
+Small, focused Swift packages from Uppercut Labs for apps that play sound, keep data in files or SQLite, and have tests. Each package is a library product of its own: an app builds only the ones it names. None of them depends on another package.
 
 | Package | What it does |
 | --- | --- |
@@ -8,8 +8,10 @@ Small, focused Swift packages from Uppercut Labs for apps that play sound or kee
 | [`NowPlayingControls`](packages/now-playing-controls) | Keeps the Lock Screen, Control Center, headphones and media keys in step with a player: publish one state, receive the commands that state allows |
 | [`AudioSessionEvents`](packages/audio-session-events) | Reports interruptions and lost outputs as one enum on the main actor, on iOS, tvOS and visionOS, and stays quiet on the Mac |
 | [`SQLiteSchemaLadder`](packages/sqlite-schema-ladder) | Brings an app's own SQLite file up to the newest schema when the app opens it, all steps or none, and refuses a file from a newer build or another app |
+| [`SavedFiles`](packages/swift-saved-file) | Keeps one `Codable` value in one JSON file: written whole or not at all, with a backup it falls back to and a copy of any damaged file |
+| [`SwiftTestSupport`](packages/swift-test-support) | For test targets: a wait that fails at the caller's line, a `URLSession` stub that belongs to one test, a gate, a clock moved by hand and a temporary folder |
 
-Every package is at version 1.1.1. They run on iOS 18, macOS 15 and tvOS 18 or later, in the Swift 6 language mode, and are tested with Swift 6.4.2.
+Every package is at version 1.2.0. They run on iOS 18, macOS 15 and tvOS 18 or later, in the Swift 6 language mode, and are tested with Swift 6.4.2.
 
 ## Installing
 

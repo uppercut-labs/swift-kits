@@ -2,7 +2,7 @@
 
 Keeps the system's playback controls in step with your player: the Lock Screen, Control Center, the Dynamic Island, headphone buttons and the Mac's media keys. You publish one value that says what is playing. The package turns the right controls on and sends you the commands.
 
-Version 1.1.1. MIT licence.
+Version 1.2.0. MIT licence.
 
 ## Install
 
