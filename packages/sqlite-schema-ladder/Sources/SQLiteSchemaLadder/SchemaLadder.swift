@@ -84,6 +84,32 @@ private func readInteger(_ sql: String, on database: OpaquePointer) throws(Schem
     return value
 }
 
+/// How many rows of each table point at a row that is not there.
+private func brokenReferences(on database: OpaquePointer) throws(SchemaError) -> [String: Int] {
+    var counts: [String: Int] = [:]
+    var statement: OpaquePointer?
+    defer { sqlite3_finalize(statement) }
+    var code: Int32 = sqlite3_prepare_v2(database, "PRAGMA foreign_key_check", -1, &statement, nil)
+    if code == SQLITE_OK { code = sqlite3_step(statement) }
+    while code == SQLITE_ROW {
+        if let table: UnsafePointer<UInt8> = sqlite3_column_text(statement, 0) { counts[String(cString: table), default: 0] += 1 }
+        code = sqlite3_step(statement)
+    }
+    guard code == SQLITE_DONE else {
+        throw .sqlite(code: sqlite3_extended_errcode(database), message: String(cString: sqlite3_errmsg(database)))
+    }
+    return counts
+}
+
+/// A row that was broken before the climb stays as it is: the steps did not do it, and a refusal would lock its owner
+/// out for good.
+private func refuseNewBrokenReferences(on database: OpaquePointer, before: [String: Int]) throws(SchemaError) -> Void {
+    let after: [String: Int] = try brokenReferences(on: database)
+    for (table, count): (String, Int) in after where count > before[table, default: 0] {
+        throw .brokenReferences(table: table)
+    }
+}
+
 /// Says where a file stands and changes nothing. Throws for a file from a newer build and for one that is not this
 /// app's. Call it before `climbSchema` to make a backup when the answer is `behind`.
 public func inspectSchema(of database: OpaquePointer, ladder: SchemaLadder) throws(SchemaError) -> SchemaState {
@@ -131,10 +157,12 @@ private func climbLocked(_ database: OpaquePointer, ladder: SchemaLadder) throws
     case .fresh: start = 0
     case .behind(let version): start = version
     }
+    // A schema that cannot be checked yet may be what a step repairs, so an error here counts as nothing broken.
+    let brokenBefore: [String: Int] = (try? brokenReferences(on: database)) ?? [:]
     for index: Int in start..<newest {
         try run(ladder.steps[index], version: index + 1, on: database)
     }
-    if let table: String = try firstText("PRAGMA foreign_key_check", on: database) { throw .brokenReferences(table: table) }
+    try refuseNewBrokenReferences(on: database, before: brokenBefore)
     try execute("PRAGMA user_version = \(newest)", on: database)
     if let applicationID: Int32 = ladder.applicationID { try execute("PRAGMA application_id = \(applicationID)", on: database) }
     return SchemaClimb(from: start, to: newest)

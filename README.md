@@ -9,7 +9,7 @@ Small, focused Swift packages from Uppercut Labs for apps that play sound or kee
 | [`AudioSessionEvents`](packages/audio-session-events) | Reports interruptions and lost outputs as one enum on the main actor, on iOS, tvOS and visionOS, and stays quiet on the Mac |
 | [`SQLiteSchemaLadder`](packages/sqlite-schema-ladder) | Brings an app's own SQLite file up to the newest schema when the app opens it, all steps or none, and refuses a file from a newer build or another app |
 
-Every package is at version 1.1.0. They run on iOS 18, macOS 15 and tvOS 18 or later, in the Swift 6 language mode, and are tested with Swift 6.4.2.
+Every package is at version 1.1.1. They run on iOS 18, macOS 15 and tvOS 18 or later, in the Swift 6 language mode, and are tested with Swift 6.4.2.
 
 ## Installing
 

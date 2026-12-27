@@ -2,14 +2,14 @@
 
 Brings an app's own SQLite file up to the newest schema when the app opens it. The version is SQLite's `PRAGMA user_version`. All pending steps run in one transaction, so the file ends up at the newest version or exactly as it was. A file from a newer build, or from another app, is refused and not changed.
 
-Version 1.1.0. MIT licence.
+Version 1.1.1. MIT licence.
 
 [`@uppercut-labs/sqlite-schema-ladder`](https://www.npmjs.com/package/@uppercut-labs/sqlite-schema-ladder) for TypeScript keeps the same rule and is tested against the same cases.
 
 ## Install
 
 ```swift
-.package(url: "https://github.com/uppercut-labs/swift-kits.git", from: "1.1.0"),
+.package(url: "https://github.com/uppercut-labs/swift-kits.git", from: "1.1.1"),
 // in the target:
 .product(name: "SQLiteSchemaLadder", package: "swift-kits"),
 ```
@@ -46,14 +46,14 @@ A `SchemaLadder` has:
 | `.newer(found:known:)` | Its version is higher than the ladder | Not touched |
 | `.notOurs(applicationID:)` | It has another app's mark, or tables that nothing accounts for | Not touched |
 | `.stepFailed(version:message:)` | A step gave an error, or ended the transaction | As it was, unless the step itself committed |
-| `.brokenReferences(table:)` | The steps left a row pointing at a row that is not there | As it was |
+| `.brokenReferences(table:)` | The steps left a table with more rows that point at nothing than it had | As it was |
 | `.badLadder(_:)` | The ladder has no steps or a mark SQLite cannot keep | Not touched |
 | `.sqlite(code:message:)` | SQLite could not read or lock the file | As it was |
 
 ## Rules it keeps
 
 - The version is read again after the write lock is taken. When two processes open the same old file, one climbs and the other finds it done.
-- Foreign keys are off while the steps run, because `drop table` would otherwise fail, or delete the rows that point at the table with `on delete cascade`. All references are checked before the commit, and the connection gets its setting back.
+- Foreign keys are off while the steps run, because `drop table` would otherwise fail, or delete the rows that point at the table with `on delete cascade`. All references are checked before the commit, and the connection gets its setting back. A row that already pointed at nothing before the climb does not stop it and is not repaired. 1.1.0 refused such a file.
 - A file with an `application_id` of its own is never taken over, whatever `recognize` answers.
 - An app with no `applicationID` trusts any version above 0 that it knows. Set one in a new app.
 - An app that adds an `applicationID` later needs `recognize` for its older files, or it will refuse them.
